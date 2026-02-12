@@ -975,6 +975,44 @@ namespace Microsoft.Build.UnitTests
             binaryLogger.Shutdown();
         }
 
+        [Fact]
+        public void BinlogCapturesEvaluationProfilingDataByDefault()
+        {
+            var binaryLogger = new BinaryLogger();
+            binaryLogger.Parameters = _logFile;
+
+            string projectText = """
+                <Project>
+                    <Target Name="Build">
+                        <Message Text="Hello" />
+                    </Target>
+                </Project>
+                """.Cleanup();
+
+            using (ProjectCollection collection = new())
+            {
+                Project project = ObjectModelHelpers.CreateInMemoryProject(collection, projectText);
+                project.Build(new ILogger[] { binaryLogger }).ShouldBeTrue();
+            }
+
+            var logReader = new BinaryLogReplayEventSource();
+            var evaluationFinishedEvents = new List<ProjectEvaluationFinishedEventArgs>();
+            logReader.AnyEventRaised += (_, args) =>
+            {
+                if (args is ProjectEvaluationFinishedEventArgs evalFinished)
+                {
+                    evaluationFinishedEvents.Add(evalFinished);
+                }
+            };
+            logReader.Replay(_logFile);
+
+            evaluationFinishedEvents.Count.ShouldBeGreaterThan(0);
+            foreach (var e in evaluationFinishedEvents)
+            {
+                e.ProfilerResult.ShouldNotBeNull();
+            }
+        }
+
         public void Dispose()
         {
             _env.Dispose();
