@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en" target-language="ru" original="../Strings.resx">
     <body>
@@ -1083,6 +1083,11 @@ Errors: {3}</source>
         <source>succeeded: {0}</source>
         <target state="translated">успешно: {0}</target>
         <note>{0} whole number</note>
+      </trans-unit>
+      <trans-unit id="ThreadPrioritySetFailure">
+        <source>MSB4281: MSBuild could not set the build thread priority to "{0}". The build will continue with default thread priority.</source>
+        <target state="new">MSB4281: MSBuild could not set the build thread priority to "{0}". The build will continue with default thread priority.</target>
+        <note>{StrBegin="MSB4281: "}</note>
       </trans-unit>
       <trans-unit id="UndeclaredMSBuildTasksNotAllowedInIsolatedGraphBuilds">
         <source>MSB4254: The MSBuild task is building project(s) "{0}" which are not specified in the ProjectReference item. In isolated builds this probably means that the references are not explicitly specified as a ProjectReference item in "{1}"</source>

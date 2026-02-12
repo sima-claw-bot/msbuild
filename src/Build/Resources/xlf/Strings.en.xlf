@@ -2455,6 +2455,11 @@ Utilization:          {0} Average Utilization: {1:###.0}</target>
         <target state="new">MSB4247: Could not load SDK Resolver. A manifest file exists, but the path to the SDK Resolver DLL file could not be found. Manifest file path '{0}'. SDK resolver path: {1}</target>
         <note>{StrBegin="MSB4247: "}</note>
       </trans-unit>
+      <trans-unit id="ThreadPrioritySetFailure">
+        <source>MSB4281: MSBuild could not set the build thread priority to "{0}". The build will continue with default thread priority.</source>
+        <target state="new">MSB4281: MSBuild could not set the build thread priority to "{0}". The build will continue with default thread priority.</target>
+        <note>{StrBegin="MSB4281: "}</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>
