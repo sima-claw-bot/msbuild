@@ -1715,6 +1715,11 @@ Utilization:          {0} Average Utilization: {1:###.0}</source>
       LOCALIZATION:  Do not localize the word SDK.
     </note>
       </trans-unit>
+      <trans-unit id="ThreadPrioritySetFailure">
+        <source>MSB4281: MSBuild could not set the build thread priority to "{0}". The build will continue with default thread priority.</source>
+        <target state="new">MSB4281: MSBuild could not set the build thread priority to "{0}". The build will continue with default thread priority.</target>
+        <note>{StrBegin="MSB4281: "}</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>
