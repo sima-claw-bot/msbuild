@@ -720,7 +720,15 @@ namespace Microsoft.Build.BackEnd
             CultureInfo.CurrentCulture = _componentHost.BuildParameters.Culture;
             CultureInfo.CurrentUICulture = _componentHost.BuildParameters.UICulture;
 
-            Thread.CurrentThread.Priority = _componentHost.BuildParameters.BuildThreadPriority;
+            try
+            {
+                Thread.CurrentThread.Priority = _componentHost.BuildParameters.BuildThreadPriority;
+            }
+            catch (Exception ex) when (ex is ThreadStateException or PlatformNotSupportedException or System.Security.SecurityException)
+            {
+                _nodeLoggingContext?.LogWarning("ThreadPrioritySetFailure", _componentHost.BuildParameters.BuildThreadPriority);
+            }
+
             Thread.CurrentThread.IsBackground = true;
 
             // NOTE: This is safe to do because we have specified long-running so we get our own new thread.
