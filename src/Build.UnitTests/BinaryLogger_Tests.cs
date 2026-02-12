@@ -925,6 +925,57 @@ namespace Microsoft.Build.UnitTests
         #endregion
 
         [Fact]
+        public void Initialize_CallsIncludeEvaluationProfiles_WhenEventSourceIsIEventSource3()
+        {
+            var binaryLogger = new BinaryLogger
+            {
+                Parameters = _logFile,
+            };
+
+            var eventSource = A.Fake<IEventSource3>();
+
+            binaryLogger.Initialize(eventSource);
+
+            A.CallTo(() => eventSource.IncludeEvaluationProfiles()).MustHaveHappenedOnceExactly();
+
+            binaryLogger.Shutdown();
+        }
+
+        [Fact]
+        public void Initialize_CallsIncludeEvaluationMetaprojects_WhenEventSourceIsIEventSource3()
+        {
+            var binaryLogger = new BinaryLogger
+            {
+                Parameters = _logFile,
+            };
+
+            var eventSource = A.Fake<IEventSource3>();
+
+            binaryLogger.Initialize(eventSource);
+
+            A.CallTo(() => eventSource.IncludeEvaluationMetaprojects()).MustHaveHappenedOnceExactly();
+
+            binaryLogger.Shutdown();
+        }
+
+        [Fact]
+        public void Initialize_DoesNotCallIncludeEvaluationProfiles_WhenEventSourceIsNotIEventSource3()
+        {
+            var binaryLogger = new BinaryLogger
+            {
+                Parameters = _logFile,
+            };
+
+            var eventSource = A.Fake<IEventSource>();
+
+            binaryLogger.Initialize(eventSource);
+
+            // IEventSource does not implement IEventSource3, so IncludeEvaluationProfiles should not be called.
+            // No exception means the code path was not reached - this is the expected behavior.
+            binaryLogger.Shutdown();
+        }
+
+        [Fact]
         public void BinlogCapturesEvaluationProfilingDataByDefault()
         {
             var binaryLogger = new BinaryLogger();
