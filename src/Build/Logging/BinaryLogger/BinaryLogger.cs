@@ -378,6 +378,7 @@ namespace Microsoft.Build.Logging
                 if (eventSource is IEventSource3 eventSource3)
                 {
                     eventSource3.IncludeEvaluationMetaprojects();
+                    eventSource3.IncludeEvaluationProfiles();
                 }
 
                 if (logPropertiesAndItemsAfterEvaluation && eventSource is IEventSource4 eventSource4)
